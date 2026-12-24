@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>اولین برنامک من</title>
+
+    <!-- Bale Mini App SDK -->
+    <script src="https://tapi.bale.ai/miniapp.js?3"></script>
+
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 15px #0001;
+        }
+
+        h1 {
+            color: #0f766e;
+        }
+
+        button {
+            background: #0f766e;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>سلام دنیا! 👋</h1>
+
+        <p>به اولین برنامک من خوش آمدید.</p>
+
+        <button onclick="sayHello()">
+            کلیک کن
+        </button>
+
+    </div>
+
+    <script>
+        function sayHello() {
+            alert("سلام! برنامک من با موفقیت اجرا شد.");
+        }
+    </script>
+
+    <!-- Check Bale SDK -->
+    <script>
+        window.addEventListener("load", function () {
+
+            if (window.Bale && window.Bale.WebApp) {
+                console.log("Bale SDK loaded!");
+                console.log(window.Bale.WebApp);
+            } else {
+                console.log("برنامه خارج از محیط بله اجرا شده است.");
+            }
+
+        });
+    </script>
+
+</body>
+</html>
