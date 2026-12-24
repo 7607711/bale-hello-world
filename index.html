@@ -1,83 +1,60 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>اولین برنامک من</title>
-
-    <!-- Bale Mini App SDK -->
-    <script src="https://tapi.bale.ai/miniapp.js?3"></script>
-
-    <style>
-        body {
-            font-family: Tahoma, sans-serif;
-            background: #f1f5f9;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-        }
-
-        .container {
-            background: white;
-            padding: 40px;
-            border-radius: 16px;
-            text-align: center;
-            box-shadow: 0 4px 15px #0001;
-        }
-
-        h1 {
-            color: #0f766e;
-        }
-
-        button {
-            background: #0f766e;
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فروش‌یار | جعبه ابزار فروشنده</title>
+<style>
+:root{--teal:#0f766e;--teal2:#115e59;--amber:#f59e0b;--bg:#f4f8f7;--ink:#172b2a;--muted:#71817f;--line:#e4ecea}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:20px 15px 40px}
+header{background:linear-gradient(135deg,#0f766e,#115e59);color:white;padding:25px 22px;border-radius:22px;box-shadow:0 12px 30px #0f766e22}
+.brand{font-size:13px;opacity:.8}.hero{font-size:25px;font-weight:800;margin:12px 0 7px}.sub{font-size:13px;line-height:2;opacity:.9}
+.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0 14px;padding-bottom:4px}
+.tab{border:1px solid var(--line);background:white;color:var(--muted);padding:11px 14px;border-radius:12px;white-space:nowrap;font:inherit;font-size:13px;cursor:pointer}
+.tab.active{background:var(--teal);color:white;border-color:var(--teal)}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 20px #183b3510}
+h2{font-size:18px;margin:0 0 6px}.hint{font-size:12px;color:var(--muted);line-height:1.9;margin:0 0 18px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}
+input{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit;font-size:14px;outline:none}
+input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #0f766e15}
+button.primary{width:100%;margin-top:18px;border:0;border-radius:12px;background:var(--teal);color:white;padding:14px;font:inherit;font-weight:700;cursor:pointer}
+.result{display:none;margin-top:16px;background:#eff8f6;border:1px solid #d5ebe6;padding:15px;border-radius:14px;line-height:2}
+.result strong{color:var(--teal2);font-size:20px}.small{font-size:12px;color:var(--muted)}
+.history{margin-top:18px}.history h3{font-size:15px}.history-item{padding:10px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.9}
+.clear{border:0;background:transparent;color:#b45309;font:inherit;font-size:12px;cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
+</style>
 </head>
-
 <body>
-
-    <div class="container">
-
-        <h1>سلام دنیا! 👋</h1>
-
-        <p>به اولین برنامک من خوش آمدید.</p>
-
-        <button onclick="sayHello()">
-            کلیک کن
-        </button>
-
-    </div>
-
-    <script>
-        function sayHello() {
-            alert("سلام! برنامک من با موفقیت اجرا شد.");
-        }
-    </script>
-
-    <!-- Check Bale SDK -->
-    <script>
-        window.addEventListener("load", function () {
-
-            if (window.Bale && window.Bale.WebApp) {
-                console.log("Bale SDK loaded!");
-                console.log(window.Bale.WebApp);
-            } else {
-                console.log("برنامه خارج از محیط بله اجرا شده است.");
-            }
-
-        });
-    </script>
-
-</body>
-</html>
+<div class="wrap">
+<header><div class="brand">جعبه ابزار ساده فروشنده‌ها</div><div class="hero">فروش‌یار</div><div class="sub">حساب‌وکتاب فروش، قیمت‌گذاری و تخفیف؛ سریع، ساده و بدون نیاز به ثبت‌نام.</div></header>
+<nav class="tabs">
+<button class="tab active" data-page="profit">محاسبه سود</button>
+<button class="tab" data-page="pricing">قیمت‌گذاری</button>
+<button class="tab" data-page="discount">تخفیف</button>
+<button class="tab" data-page="order">مبلغ سفارش</button>
+</nav>
+<section class="panel" id="app"></section>
+<section class="panel history" id="history"><h3>آخرین محاسبات</h3><div id="historyList" class="small">هنوز محاسبه‌ای ثبت نشده است.</div><button class="clear" id="clearHistory">پاک کردن تاریخچه</button></section>
+<footer>فروش‌یار · نسخه آزمایشی رایگان</footer>
+</div>
+<script src="https://tapi.bale.ai/miniapp.js?3"></script>
+<script>
+try{if(window.Bale&&Bale.WebApp){Bale.WebApp.ready();Bale.WebApp.expand();}}catch(e){}
+const app=document.getElementById('app'), tabs=[...document.querySelectorAll('.tab')];
+const fields={
+profit:{title:'محاسبه سود فروش',hint:'قیمت خرید، قیمت فروش و هزینه‌های جانبی را وارد کن.',items:[['buy','قیمت خرید (تومان)'],['sell','قیمت فروش (تومان)'],['cost','هزینه‌های جانبی (تومان)']],calc:v=>{let p=v.sell-v.buy-v.cost;return `سود خالص: <strong>${fmt(p)} تومان</strong><br>حاشیه سود نسبت به فروش: ${v.sell?fmt(p/v.sell*100):'۰'}٪`;}},
+pricing:{title:'قیمت‌گذاری با سود دلخواه',hint:'درصد سود روی قیمت تمام‌شده محاسبه می‌شود.',items:[['cost','قیمت تمام‌شده (تومان)'],['percent','درصد سود دلخواه']],calc:v=>`قیمت پیشنهادی فروش: <strong>${fmt(v.cost*(1+v.percent/100))} تومان</strong><br>میزان سود: ${fmt(v.cost*v.percent/100)} تومان`},
+discount:{title:'محاسبه تخفیف',hint:'قیمت اولیه و درصد تخفیف را وارد کن.',items:[['price','قیمت اولیه (تومان)'],['percent','درصد تخفیف']],calc:v=>`قیمت پس از تخفیف: <strong>${fmt(v.price*(1-v.percent/100))} تومان</strong><br>مبلغ تخفیف: ${fmt(v.price*v.percent/100)} تومان`},
+order:{title:'محاسبه مبلغ نهایی سفارش',hint:'مجموع کالاها و هزینه‌های اضافه را وارد کن.',items:[['goods','مجموع قیمت کالاها (تومان)'],['shipping','هزینه ارسال (تومان)'],['extra','سایر هزینه‌ها (تومان)']],calc:v=>`مبلغ نهایی سفارش: <strong>${fmt(v.goods+v.shipping+v.extra)} تومان</strong>`}
+};
+function fmt(n){return Math.round(n).toLocaleString('fa-IR')}
+function render(page){let f=fields[page];app.innerHTML=`<h2>${f.title}</h2><p class="hint">${f.hint}</p>${f.items.map(([id,label])=>`<label for="${id}">${label}</label><input id="${id}" type="number" min="0" inputmode="decimal" placeholder="مثلاً 250000">`).join('')}<button class="primary" id="calculate">محاسبه کن</button><div class="result" id="result"></div>`;
+document.getElementById('calculate').onclick=()=>{let v={};f.items.forEach(([id])=>v[id]=Math.max(0,Number(document.getElementById(id).value)||0));let out=document.getElementById('result');out.innerHTML=f.calc(v);out.style.display='block';save(f.title,out.innerText);};}
+tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.classList.toggle('active',x===t));render(t.dataset.page)});render('profit');
+function save(title,result){let a=JSON.parse(localStorage.getItem('froshyar-history')||'[]');a.unshift({title,result,at:new Date().toLocaleString('fa-IR')});localStorage.setItem('froshyar-history',JSON.stringify(a.slice(0,8)));showHistory();}
+function showHistory(){let a=JSON.parse(localStorage.getItem('froshyar-history')||'[]');document.getElementById('historyList').innerHTML=a.length?a.map(x=>`<div class="history-item"><b>${x.title}</b><br>${x.result}<br><span class="small">${x.at}</span></div>`).join(''):'هنوز محاسبه‌ای ثبت نشده است.';}
+document.getElementById('clearHistory').onclick=()=>{localStorage.removeItem('froshyar-history');showHistory();};showHistory();
+</script>
+</body></html>
