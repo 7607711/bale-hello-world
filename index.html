@@ -8,28 +8,44 @@
 <script src="https://tapi.bale.ai/miniapp.js?3"></script>
 <style>
 :root{--teal:#0f766e;--deep:#115e59;--bg:#f3f7f6;--card:#fff;--ink:#172b2a;--muted:#71817f;--line:#e4ecea;--shadow:0 8px 26px #173c3510}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
 .wrap{max-width:780px;margin:auto;padding:17px 14px 40px}
 header{background:linear-gradient(135deg,var(--teal),var(--deep));color:#fff;padding:22px;border-radius:22px;box-shadow:var(--shadow)}
-.brand{font-size:12px;color:#d4efeb}.hero{font-size:25px;font-weight:800;margin:10px 0 7px}.sub{font-size:12px;line-height:2;color:#e3f3f0}
-nav{display:flex;gap:7px;overflow-x:auto;padding:17px 0 12px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+.brand{font-size:12px;color:#d4efeb}
+.hero{font-size:25px;font-weight:800;margin:10px 0 7px}
+.sub{font-size:12px;line-height:2;color:#e3f3f0}
+nav{display:flex;gap:7px;overflow-x:auto;padding:17px 0 12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
 .tab{border:1px solid var(--line);background:#fff;color:var(--muted);padding:11px 13px;border-radius:12px;white-space:nowrap;font:inherit;font-size:12px;cursor:pointer}
 .tab.active{background:var(--teal);color:white;border-color:var(--teal)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
-h2{font-size:17px;margin:0 0 7px}.hint{font-size:11px;color:var(--muted);line-height:1.9;margin:0 0 16px}
+h2{font-size:17px;margin:0 0 7px}
+.hint{font-size:11px;color:var(--muted);line-height:1.9;margin:0 0 16px}
 label{display:block;font-size:12px;font-weight:700;margin:13px 0 7px}
 input{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;font-size:14px;outline:none;background:#fcfefd;color:var(--ink)}
 input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #0f766e16}
 .primary,.secondary{width:100%;border:0;border-radius:12px;padding:13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin-top:14px}
-.primary{background:var(--teal);color:#fff}.secondary{background:#eaf4f1;color:var(--deep)}
+.primary{background:var(--teal);color:#fff}
+.secondary{background:#eaf4f1;color:var(--deep)}
 .result{display:none;margin-top:14px;background:#eff8f5;border:1px solid #d5ebe4;padding:14px;border-radius:13px;font-size:12px;line-height:2}
 .result strong{color:var(--deep);font-size:19px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .history-item{padding:10px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.9}
-.muted{color:var(--muted);font-size:11px}.clear{border:0;background:transparent;color:#b45309;font:inherit;font-size:11px;padding:10px 0;cursor:pointer}
-.invoice-paper{border:1px dashed #b9cbc5;border-radius:14px;padding:15px;margin-top:15px;background:#fff;color:#172b2a}
+.muted{color:var(--muted);font-size:11px}
+.clear{border:0;background:transparent;color:#b45309;font:inherit;font-size:11px;padding:10px 0;cursor:pointer}
+.invoice-paper{border:1px solid #dce9e5;border-radius:18px;padding:20px;margin-top:17px;background:linear-gradient(180deg,#ffffff 0%,#fbfefd 100%);color:#172b2a;box-shadow:0 12px 30px #173c3512;overflow:hidden}
+.invoice-paper:before{content:"";display:block;height:5px;background:linear-gradient(90deg,#0f766e,#5bb7a7);margin:-20px -20px 18px}
+.invoice-brandline{display:flex;align-items:center;gap:9px}
+.invoice-mark{width:38px;height:38px;border-radius:12px;background:#e6f4f0;color:#0f766e;display:grid;place-items:center;font-size:20px}
+.invoice-meta{background:#f3f8f6;border-radius:11px;padding:10px 12px;margin:12px 0}
+.invoice-row{align-items:center;border-bottom:1px solid #edf2f0}
+.invoice-row:last-of-type{border-bottom:0}
+.invoice-total{background:#eaf6f2;border:1px solid #d7ece5;border-radius:13px;padding:13px;margin-top:12px}
+.invoice-total strong{font-size:22px}
 .invoice-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
-.invoice-top b{font-size:18px;color:var(--teal)}.invoice-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:12px}
+.invoice-top b{font-size:18px;color:var(--teal)}
+.invoice-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:12px}
 .invoice-total{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-weight:bold;font-size:14px}
 .invoice-total strong{font-size:19px;color:var(--teal)}
 .items-head{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
@@ -39,135 +55,992 @@ input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #0f766e16}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .actions button{margin-top:10px}
 footer{text-align:center;color:#98a6a2;font-size:10px;margin-top:20px}
-@media(min-width:620px){.wrap{padding:25px 22px 45px}.hero{font-size:29px}.panel{padding:22px}}
+@media(min-width:620px){
+.wrap{padding:25px 22px 45px}
+.hero{font-size:29px}
+.panel{padding:22px}
+}
 </style>
 </head>
 <body>
+
 <div class="wrap">
-<header><div class="brand">جعبه ابزار ساده فروشنده‌ها</div><div class="hero">فروش‌یار</div><div class="sub">حساب‌وکتاب فروش، قیمت‌گذاری و صدور فاکتور؛ سریع، ساده و رایگان.</div></header>
+<header>
+  <div class="brand">جعبه ابزار ساده فروشنده‌ها</div>
+  <div class="hero">فروش‌یار</div>
+  <div class="sub">حساب‌وکتاب فروش، قیمت‌گذاری و صدور فاکتور؛ سریع، ساده و رایگان.</div>
+</header>
+
 <nav>
-<button class="tab active" data-page="profit">محاسبه سود</button>
-<button class="tab" data-page="pricing">قیمت‌گذاری</button>
-<button class="tab" data-page="discount">تخفیف</button>
-<button class="tab" data-page="order">مبلغ سفارش</button>
-<button class="tab" data-page="invoice">صدور فاکتور</button>
+  <button class="tab active" data-page="profit">محاسبه سود</button>
+  <button class="tab" data-page="pricing">قیمت‌گذاری</button>
+  <button class="tab" data-page="discount">تخفیف</button>
+  <button class="tab" data-page="order">مبلغ سفارش</button>
+  <button class="tab" data-page="invoice">صدور فاکتور</button>
 </nav>
+
 <main id="app" class="panel"></main>
-<section class="panel" id="historyPanel"><h2>آخرین محاسبات</h2><div id="historyList" class="muted">هنوز محاسبه‌ای ثبت نشده است.</div><button class="clear" id="clearHistory">پاک کردن تاریخچه</button></section>
-<footer>فروش‌یار · نسخه آزمایشی ۲.۰</footer>
+
+<section class="panel" id="historyPanel">
+  <h2>آخرین محاسبات</h2>
+  <div id="historyList" class="muted">هنوز محاسبه‌ای ثبت نشده است.</div>
+  <button class="clear" id="clearHistory">پاک کردن تاریخچه</button>
+</section>
+
+<footer>فروش‌یار · نسخه آزمایشی ۵.۰</footer>
 </div>
+
 <script>
 (() => {
-  try { const w=window.Bale&&window.Bale.WebApp; if(w){if(w.ready)w.ready();if(w.expand)w.expand();} } catch(e){}
+
+  try {
+    const w=window.Bale&&window.Bale.WebApp;
+    if(w){
+      if(w.ready)w.ready();
+      if(w.expand)w.expand();
+    }
+  } catch(e){}
+
   const app=document.getElementById('app');
   const tabs=[...document.querySelectorAll('.tab')];
+
   const fmt=n=>Math.round(n).toLocaleString('fa-IR');
   const money=n=>fmt(n)+' تومان';
-  const num=id=>Math.max(0,rawNumber(document.getElementById(id)?.value));
 
-  // نمایش اعداد ورودی با جداکننده هزارگان؛ هنگام محاسبه جداکننده‌ها حذف می‌شوند.
-  function normalizeDigits(value){ return String(value||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }
+  function normalizeDigits(value){
+    return String(value||'')
+      .replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+      .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  }
+
   function groupedValue(value){
-    const raw=normalizeDigits(value).replace(/[,\u066C\s]/g,'').replace(/[^\d.]/g,'');
-    if(!raw) return '';
+    const raw=normalizeDigits(value)
+      .replace(/[,\u066C\s]/g,'')
+      .replace(/[^\d.]/g,'');
+
+    if(!raw)return '';
+
     const parts=raw.split('.');
     parts[0]=(parts[0]||'').replace(/\B(?=(\d{3})+(?!\d))/g,'٬');
-    return parts.length>1?parts[0]+'.'+parts.slice(1).join(''):parts[0];
+
+    return parts.length>1
+      ?parts[0]+'.'+parts.slice(1).join('')
+      :parts[0];
   }
-  function rawNumber(value){ return Number(normalizeDigits(value).replace(/[٬,\u066C\s]/g,''))||0; }
+
+  function rawNumber(value){
+    return Number(
+      normalizeDigits(value).replace(/[٬,\u066C\s]/g,'')
+    )||0;
+  }
+
+  const num=id=>Math.max(
+    0,
+    rawNumber(document.getElementById(id)?.value)
+  );
+
+  // جداکننده هزارگان برای ورودی‌های عددی
   document.addEventListener('input',e=>{
     const el=e.target;
-    if(el instanceof HTMLInputElement && el.type==='number'){
+
+    if(!(el instanceof HTMLInputElement))return;
+
+    if(el.type==='number'){
       const raw=el.value;
-      // number inputs cannot display grouping, convert generated numeric inputs to text.
-      el.type='text'; el.inputMode='decimal'; el.dataset.numeric='1';
+      el.type='text';
+      el.inputMode='decimal';
+      el.dataset.numeric='1';
       el.value=groupedValue(raw);
-    } else if(el instanceof HTMLInputElement && el.dataset.numeric==='1'){
-      const before=el.value, start=el.selectionStart;
+    }
+    else if(el.dataset.numeric==='1'){
+      const before=el.value;
       const after=groupedValue(before);
-      if(before!==after){el.value=after;try{el.setSelectionRange(after.length,after.length)}catch(_){}}
+
+      if(before!==after){
+        el.value=after;
+        try{
+          el.setSelectionRange(after.length,after.length);
+        }catch(_){}
+      }
+
+      // کنترل سقف درصد سود و تخفیف
+      if(el.dataset.max){
+        const max=Number(el.dataset.max);
+        const value=rawNumber(el.value);
+
+        if(value>max){
+          el.value=groupedValue(String(max));
+          el.dataset.limitReached='1';
+        }else{
+          el.dataset.limitReached='';
+        }
+      }
     }
   });
+
   document.addEventListener('focusin',e=>{
     const el=e.target;
-    if(el instanceof HTMLInputElement && el.type==='number'){
-      el.type='text';el.inputMode='decimal';el.dataset.numeric='1';el.value=groupedValue(el.value);
+
+    if(!(el instanceof HTMLInputElement))return;
+
+    if(el.type==='number'){
+      el.type='text';
+      el.inputMode='decimal';
+      el.dataset.numeric='1';
+      el.value=groupedValue(el.value);
+    }
+
+    if(
+      el.classList.contains('pqty') ||
+      el.id==='off' ||
+      el.id==='ship'
+    ){
+      requestAnimationFrame(()=>{
+        try{el.select();}catch(_){}
+      });
     }
   });
 
   const historyKey='froshyar-history-v2';
+
   const definitions={
-    profit:{title:'محاسبه سود فروش',hint:'قیمت خرید، قیمت فروش و هزینه‌های جانبی را وارد کن.',fields:[['buy','قیمت خرید (تومان)'],['sell','قیمت فروش (تومان)'],['extra','هزینه‌های جانبی (تومان)']],calc:v=>{let p=v.sell-v.buy-v.extra;return `سود خالص: <strong>${money(p)}</strong><br>حاشیه سود نسبت به فروش: ${v.sell?fmt(p/v.sell*100):'۰'}٪`;}},
-    pricing:{title:'قیمت‌گذاری با سود دلخواه',hint:'درصد سود روی قیمت تمام‌شده محاسبه می‌شود.',fields:[['cost','قیمت تمام‌شده (تومان)'],['percent','درصد سود دلخواه']],calc:v=>`قیمت پیشنهادی فروش: <strong>${money(v.cost*(1+v.percent/100))}</strong><br>میزان سود: ${money(v.cost*v.percent/100)}`},
-    discount:{title:'محاسبه تخفیف',hint:'قیمت اولیه و درصد تخفیف را وارد کن.',fields:[['price','قیمت اولیه (تومان)'],['percent','درصد تخفیف']],calc:v=>`قیمت پس از تخفیف: <strong>${money(v.price*(1-v.percent/100))}</strong><br>مبلغ تخفیف: ${money(v.price*v.percent/100)}`},
-    order:{title:'محاسبه مبلغ نهایی سفارش',hint:'مجموع کالاها و هزینه‌های اضافه را وارد کن.',fields:[['goods','مجموع قیمت کالاها (تومان)'],['shipping','هزینه ارسال (تومان)'],['extra','سایر هزینه‌ها (تومان)']],calc:v=>`مبلغ نهایی سفارش: <strong>${money(v.goods+v.shipping+v.extra)}</strong>`}
+
+    profit:{
+      title:'محاسبه سود فروش',
+      hint:'قیمت خرید، قیمت فروش و هزینه‌های جانبی را وارد کن.',
+      fields:[
+        ['buy','قیمت خرید (تومان)','مثلاً ۲۵۰٬۰۰۰'],
+        ['sell','قیمت فروش (تومان)','مثلاً ۳۵۰٬۰۰۰'],
+        ['extra','هزینه جانبی (تومان)','مثلاً ۲۰٬۰۰۰']
+      ],
+      calc:v=>{
+        let p=v.sell-v.buy-v.extra;
+
+        return `
+          سود خالص:
+          <strong>${money(p)}</strong>
+          <br>
+          حاشیه سود نسبت به فروش:
+          ${v.sell?fmt(p/v.sell*100):'۰'}٪
+        `;
+      }
+    },
+
+    pricing:{
+      title:'قیمت‌گذاری با سود دلخواه',
+      hint:'درصد سود را خودت تعیین کن. حداکثر درصد سود مجاز ۱۰۰۰٪ است. قیمت پیشنهادی به نزدیک‌ترین هزار تومان رو به بالا گرد می‌شود.',
+      fields:[
+        ['cost','قیمت تمام‌شده (تومان)','مثلاً ۲۵۰٬۰۰۰'],
+        ['pricingPercent','درصد سود','مثلاً ۳۰٪',1000]
+      ],
+      calc:v=>{
+        let raw=v.cost*(1+v.pricingPercent/100);
+        let suggested=Math.ceil(raw/1000)*1000;
+
+        return `
+          قیمت پیشنهادی فروش:
+          <strong>${money(suggested)}</strong>
+          <br>
+          درصد سود انتخابی: ${fmt(v.pricingPercent)}٪
+          <br>
+          سود محاسبه‌شده: ${money(v.cost*v.pricingPercent/100)}
+          <br>
+          <span class="muted">قبل از گرد کردن: ${money(raw)}</span>
+        `;
+      }
+    },
+
+    discount:{
+      title:'محاسبه تخفیف دلخواه',
+      hint:'درصد تخفیف را خودت تعیین کن. حداکثر درصد تخفیف مجاز ۱۰۰٪ است.',
+      fields:[
+        ['price','قیمت اولیه (تومان)','مثلاً ۳۵۰٬۰۰۰'],
+        ['discountPercent','درصد تخفیف','مثلاً ۱۰٪',100]
+      ],
+      calc:v=>`
+        قیمت پس از تخفیف:
+        <strong>${money(v.price*(1-v.discountPercent/100))}</strong>
+        <br>
+        درصد تخفیف: ${fmt(v.discountPercent)}٪
+        <br>
+        مبلغ تخفیف: ${money(v.price*v.discountPercent/100)}
+      `
+    },
+
+    order:{
+      title:'محاسبه مبلغ نهایی سفارش',
+      hint:'مجموع کالاها و هزینه‌های اضافه را وارد کن.',
+      fields:[
+        ['goods','مجموع قیمت کالاها (تومان)','مثلاً ۵۰۰٬۰۰۰'],
+        ['shipping','هزینه ارسال (تومان)','مثلاً ۵۰٬۰۰۰'],
+        ['extra','هزینه جانبی (تومان)','مثلاً ۲۰٬۰۰۰']
+      ],
+      calc:v=>`
+        مبلغ نهایی سفارش:
+        <strong>${money(v.goods+v.shipping+v.extra)}</strong>
+      `
+    }
+
   };
-  function addHistory(title,result){let a=readHistory();a.unshift({title,result,at:new Date().toLocaleString('fa-IR')});localStorage.setItem(historyKey,JSON.stringify(a.slice(0,10)));showHistory();}
-  function readHistory(){try{return JSON.parse(localStorage.getItem(historyKey)||'[]')}catch(e){return []}}
-  function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-  function showHistory(){let a=readHistory();document.getElementById('historyList').innerHTML=a.length?a.map(x=>`<div class="history-item"><b>${safe(x.title)}</b><br>${safe(x.result)}<br><span class="muted">${safe(x.at)}</span></div>`).join(''):'هنوز محاسبه‌ای ثبت نشده است.';}
-  function renderCalc(key){let d=definitions[key];app.innerHTML=`<h2>${d.title}</h2><p class="hint">${d.hint}</p>${d.fields.map(([id,label])=>`<label for="${id}">${label}</label><input id="${id}" type="number" min="0" inputmode="decimal" placeholder="مثلاً 250000">`).join('')}<button class="primary" id="calculate">محاسبه کن</button><div class="result" id="result"></div>`;
-    document.getElementById('calculate').onclick=()=>{let v={};for(let [id,label] of d.fields){let el=document.getElementById(id);if(el.value.trim()===''){el.focus();alert('لطفاً مقدار «'+label+'» را وارد کن.');return;}v[id]=num(id);}let out=d.calc(v),box=document.getElementById('result');box.innerHTML=out;box.style.display='block';addHistory(d.title,box.innerText);};
+
+  function addHistory(title,result){
+    let a=readHistory();
+
+    a.unshift({
+      title,
+      result,
+      at:new Date().toLocaleString('fa-IR')
+    });
+
+    localStorage.setItem(
+      historyKey,
+      JSON.stringify(a.slice(0,10))
+    );
+
+    showHistory();
   }
+
+  function readHistory(){
+    try{
+      return JSON.parse(localStorage.getItem(historyKey)||'[]');
+    }catch(e){
+      return [];
+    }
+  }
+
+  function safe(s){
+    return String(s).replace(/[&<>"']/g,c=>({
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;',
+      "'":'&#39;'
+    }[c]));
+  }
+
+  function showHistory(){
+    let a=readHistory();
+
+    document.getElementById('historyList').innerHTML=
+      a.length
+      ?a.map(x=>`
+        <div class="history-item">
+          <b>${safe(x.title)}</b>
+          <br>
+          ${safe(x.result)}
+          <br>
+          <span class="muted">${safe(x.at)}</span>
+        </div>
+      `).join('')
+      :'هنوز محاسبه‌ای ثبت نشده است.';
+  }
+
+  function renderCalc(key){
+
+    let d=definitions[key];
+
+    app.innerHTML=`
+      <h2>${d.title}</h2>
+      <p class="hint">${d.hint}</p>
+
+      ${d.fields.map(([id,label,placeholder,max])=>`
+        <label for="${id}">${label}</label>
+        <input
+          id="${id}"
+          type="number"
+          min="0"
+          ${max!==undefined?`max="${max}" data-max="${max}"`:''}
+          step="any"
+          inputmode="decimal"
+          placeholder="${placeholder}"
+        >
+      `).join('')}
+
+      <button class="primary" id="calculate">محاسبه کن</button>
+      <div class="result" id="result"></div>
+    `;
+
+    document.getElementById('calculate').onclick=()=>{
+
+      let v={};
+
+      for(let [id,label,placeholder,max] of d.fields){
+
+        let el=document.getElementById(id);
+
+        if(el.value.trim()===''){
+          el.focus();
+          alert('لطفاً مقدار «'+label+'» را وارد کن.');
+          return;
+        }
+
+        let value=rawNumber(el.value);
+
+        if(value<0){
+          alert('مقدار واردشده نمی‌تواند منفی باشد.');
+          el.focus();
+          return;
+        }
+
+        if(max!==undefined && value>max){
+          value=max;
+          el.value=groupedValue(String(max));
+          alert(`حداکثر مقدار مجاز برای ${label}، ${max} است.`);
+        }
+
+        v[id]=value;
+      }
+
+      // نام فیلدهای درصد در محاسبه‌ها
+      if(key==='pricing'){
+        v.pricingPercent=v.pricingPercent||0;
+      }
+
+      if(key==='discount'){
+        v.discountPercent=v.discountPercent||0;
+      }
+
+      let out=d.calc(v);
+      let box=document.getElementById('result');
+
+      box.innerHTML=out;
+      box.style.display='block';
+
+      addHistory(d.title,box.innerText);
+    };
+  }
+
   function renderInvoice(){
-    app.innerHTML=`<h2>صدور فاکتور فروش</h2><p class="hint">مشخصات مشتری و کالاها را وارد کن. اعداد هنگام تایپ سه‌رقم‌سه‌رقم جدا می‌شوند. فاکتور را می‌توانی به شکل تصویر دانلود یا برای مشتری ارسال کنی.</p>
-    <label for="customer">نام مشتری (اختیاری)</label><input id="customer" maxlength="60" placeholder="مثلاً خانم احمدی">
-    <label for="seller">نام فروشگاه یا فروشنده (اختیاری)</label><input id="seller" maxlength="60" placeholder="مثلاً فروشگاه من">
-    <div class="items-head"><b style="font-size:13px">اقلام فاکتور</b><button class="add-item" id="addItem">+ افزودن محصول</button></div>
-    <div id="items"><div class="product-line"><label>نام محصول</label><input class="pname" maxlength="80" placeholder="مثلاً کیف دستی"><div class="grid2"><div><label>تعداد</label><input class="pqty" type="number" min="1" value="1" inputmode="numeric"></div><div><label>قیمت واحد (تومان)</label><input class="pprice" type="number" min="0" placeholder="مثلاً 350000" inputmode="decimal"></div></div></div></div>
-    <div class="grid2"><div><label for="off">تخفیف کل (تومان)</label><input id="off" type="number" min="0" value="0" inputmode="decimal"></div><div><label for="ship">هزینه ارسال (تومان)</label><input id="ship" type="number" min="0" value="0" inputmode="decimal"></div></div>
-    <label for="note">توضیحات (اختیاری)</label><input id="note" maxlength="120" placeholder="مثلاً ارسال با پست">
-    <button class="primary" id="makeInvoice">ساخت فاکتور</button><div id="invoiceResult"></div>`;
-    document.getElementById('addItem').onclick=()=>{let d=document.createElement('div');d.className='product-line';d.innerHTML=`<label>نام محصول</label><input class="pname" maxlength="80" placeholder="نام محصول"><div class="grid2"><div><label>تعداد</label><input class="pqty" type="number" min="1" value="1" inputmode="numeric"></div><div><label>قیمت واحد (تومان)</label><input class="pprice" type="number" min="0" placeholder="قیمت واحد" inputmode="decimal"></div></div><button class="remove-item" type="button">حذف این محصول</button>`;d.querySelector('.remove-item').onclick=()=>d.remove();document.getElementById('items').appendChild(d);};
+
+    app.innerHTML=`
+      <h2>صدور فاکتور فروش</h2>
+
+      <p class="hint">
+        مشخصات مشتری و کالاها را وارد کن.
+        اعداد هنگام تایپ سه‌رقم‌سه‌رقم جدا می‌شوند.
+        فاکتور را می‌توانی به شکل تصویر دانلود یا برای مشتری ارسال کنی.
+      </p>
+
+      <label for="customer">نام مشتری (اختیاری)</label>
+      <input id="customer" maxlength="60" placeholder="مثلاً خانم احمدی">
+
+      <label for="seller">نام فروشگاه یا فروشنده (اختیاری)</label>
+      <input id="seller" maxlength="60" placeholder="مثلاً فروشگاه من">
+
+      <div class="items-head">
+        <b style="font-size:13px">اقلام فاکتور</b>
+        <button class="add-item" id="addItem">+ افزودن محصول</button>
+      </div>
+
+      <div id="items">
+        <div class="product-line">
+          <label>نام محصول</label>
+          <input class="pname" maxlength="80" placeholder="مثلاً کیف دستی">
+
+          <div class="grid2">
+            <div>
+              <label>تعداد</label>
+              <input class="pqty" type="number" min="0" value="0" inputmode="numeric" placeholder="مثلاً ۲">
+            </div>
+
+            <div>
+              <label>قیمت واحد (تومان)</label>
+              <input class="pprice" type="number" min="0" placeholder="مثلاً ۲۵۰٬۰۰۰" inputmode="decimal">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label for="off">تخفیف کل (تومان)</label>
+          <input id="off" type="number" min="0" value="0" inputmode="decimal" placeholder="مثلاً ۵۰٬۰۰۰">
+        </div>
+
+        <div>
+          <label for="ship">هزینه ارسال (تومان)</label>
+          <input id="ship" type="number" min="0" value="0" inputmode="decimal" placeholder="مثلاً ۵۰٬۰۰۰">
+        </div>
+      </div>
+
+      <label for="note">توضیحات (اختیاری)</label>
+      <input id="note" maxlength="120" placeholder="مثلاً ارسال با پست">
+
+      <button class="primary" id="makeInvoice">ساخت فاکتور</button>
+      <div id="invoiceResult"></div>
+    `;
+
+    document.getElementById('addItem').onclick=()=>{
+
+      let d=document.createElement('div');
+      d.className='product-line';
+
+      d.innerHTML=`
+        <label>نام محصول</label>
+        <input class="pname" maxlength="80" placeholder="نام محصول">
+
+        <div class="grid2">
+          <div>
+            <label>تعداد</label>
+            <input class="pqty" type="number" min="0" value="0" inputmode="numeric" placeholder="مثلاً ۲">
+          </div>
+
+          <div>
+            <label>قیمت واحد (تومان)</label>
+            <input class="pprice" type="number" min="0" placeholder="قیمت واحد" inputmode="decimal">
+          </div>
+        </div>
+
+        <button class="remove-item" type="button">حذف این محصول</button>
+      `;
+
+      d.querySelector('.remove-item').onclick=()=>d.remove();
+
+      document.getElementById('items').appendChild(d);
+    };
+
     document.getElementById('makeInvoice').onclick=()=>{
-      let rows=[...document.querySelectorAll('#items .product-line')],products=[];
-      for(let row of rows){let name=row.querySelector('.pname').value.trim(),qty=Math.max(1,rawNumber(row.querySelector('.pqty').value)||1),price=Math.max(0,rawNumber(row.querySelector('.pprice').value)||0);if(!name||price<=0){alert('برای همه محصولات، نام و قیمت واحد معتبر وارد کن.');return;}products.push({name,qty,price,sum:qty*price});}
-      let subtotal=products.reduce((s,p)=>s+p.sum,0),off=num('off'),ship=num('ship'),total=Math.max(0,subtotal-off)+ship;
-      if(off>subtotal){alert('تخفیف نمی‌تواند از جمع مبلغ کالاها بیشتر باشد.');return;}
-      let customer=document.getElementById('customer').value.trim(),seller=document.getElementById('seller').value.trim(),note=document.getElementById('note').value.trim(),date=new Date().toLocaleDateString('fa-IR');
-      let lines=['🧾 فاکتور فروش',seller?`فروشنده: ${seller}`:'فروش‌یار',`تاریخ: ${date}`,customer?`مشتری: ${customer}`:'',...products.map((p,i)=>`${i+1}. ${p.name} | ${fmt(p.qty)} عدد × ${money(p.price)} = ${money(p.sum)}`),`جمع کالاها: ${money(subtotal)}`,`تخفیف: ${money(off)}`,`هزینه ارسال: ${money(ship)}`,`مبلغ نهایی: ${money(total)}`,note?`توضیحات: ${note}`:'','با تشکر از خرید شما 🌿'].filter(Boolean),shareText=lines.join('\n');
-      let productRows=products.map(p=>`<div class="invoice-row"><span>${safe(p.name)} (${fmt(p.qty)} × ${money(p.price)})</span><b>${money(p.sum)}</b></div>`).join('');
-      document.getElementById('invoiceResult').innerHTML=`<div class="invoice-paper" id="paper"><div class="invoice-top"><div><b>${safe(seller||'فروش‌یار')}</b><div class="muted">فاکتور فروش</div></div><div class="muted">${date}</div></div>${customer?`<div class="invoice-row"><span>مشتری</span><b>${safe(customer)}</b></div>`:''}${productRows}<div class="invoice-row"><span>جمع کالاها</span><b>${money(subtotal)}</b></div><div class="invoice-row"><span>تخفیف</span><b>${money(off)}</b></div><div class="invoice-row"><span>هزینه ارسال</span><b>${money(ship)}</b></div>${note?`<div class="invoice-row"><span>توضیحات</span><b>${safe(note)}</b></div>`:''}<div class="invoice-row invoice-total"><span>مبلغ قابل پرداخت</span><strong>${money(total)}</strong></div><p class="muted" style="text-align:center;margin:14px 0 0">از خرید شما سپاسگزاریم 🌿</p></div><div class="actions"><button class="primary" id="shareInvoice">اشتراک‌گذاری فاکتور</button><button class="secondary" id="downloadInvoice">دانلود تصویر فاکتور</button></div><div class="actions"><button class="secondary" id="copyInvoice">کپی متن فاکتور</button><button class="secondary" id="printInvoice">چاپ / ذخیره PDF</button></div>`;
-      const invoiceCanvas=()=>{
-        const lines=shareText.split('\n'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
-        const width=1000,pad=64,lineH=48,top=82,bottom=70;
-        canvas.width=width;canvas.height=top+lines.length*lineH+bottom;
-        ctx.fillStyle='#f3f7f6';ctx.fillRect(0,0,canvas.width,canvas.height);
-        ctx.fillStyle='#ffffff';roundRect(ctx,24,24,width-48,canvas.height-48,26);ctx.fill();
-        ctx.strokeStyle='#dce9e5';ctx.lineWidth=2;roundRect(ctx,24,24,width-48,canvas.height-48,26);ctx.stroke();
-        ctx.direction='rtl';ctx.textAlign='right';ctx.fillStyle='#0f766e';ctx.font='bold 34px Tahoma, Arial';ctx.fillText('فاکتور فروش',width-pad,top-24);
-        ctx.strokeStyle='#dce9e5';ctx.beginPath();ctx.moveTo(pad,top);ctx.lineTo(width-pad,top);ctx.stroke();
-        let y=top+42;
-        lines.slice(1).forEach((line,i)=>{
-          const isTotal=line.startsWith('مبلغ نهایی');
-          ctx.font=isTotal?'bold 27px Tahoma, Arial':'24px Tahoma, Arial';
-          ctx.fillStyle=isTotal?'#0f766e':'#263b38';
-          ctx.fillText(line,width-pad,y);
-          y+=lineH;
+
+      let rows=[...document.querySelectorAll('#items .product-line')];
+      let products=[];
+
+      for(let row of rows){
+
+        let name=row.querySelector('.pname').value.trim();
+        let qty=rawNumber(row.querySelector('.pqty').value);
+        let price=Math.max(0,rawNumber(row.querySelector('.pprice').value)||0);
+
+        if(!name||price<=0){
+          alert('برای همه محصولات، نام و قیمت واحد معتبر وارد کن.');
+          return;
+        }
+
+        if(!Number.isInteger(qty)||qty<1){
+          alert('تعداد هر محصول باید حداقل ۱ باشد.');
+          row.querySelector('.pqty').focus();
+          return;
+        }
+
+        products.push({
+          name,
+          qty,
+          price,
+          sum:qty*price
         });
-        ctx.textAlign='center';ctx.direction='rtl';ctx.font='20px Tahoma, Arial';ctx.fillStyle='#82918d';
-        ctx.fillText('ساخته‌شده با فروش‌یار',width/2,canvas.height-48);
+      }
+
+      let subtotal=products.reduce((s,p)=>s+p.sum,0);
+      let off=num('off');
+      let ship=num('ship');
+      let total=Math.max(0,subtotal-off)+ship;
+
+      if(off>subtotal){
+        alert('تخفیف نمی‌تواند از جمع مبلغ کالاها بیشتر باشد.');
+        return;
+      }
+
+      let customer=document.getElementById('customer').value.trim();
+      let seller=document.getElementById('seller').value.trim();
+      let note=document.getElementById('note').value.trim();
+      let date=new Date().toLocaleDateString('fa-IR');
+
+      let lines=[
+        '🧾 فاکتور فروش',
+        seller?`فروشنده: ${seller}`:'فروش‌یار',
+        `تاریخ: ${date}`,
+        customer?`مشتری: ${customer}`:'',
+        ...products.map((p,i)=>
+          `${i+1}. ${p.name} | ${fmt(p.qty)} عدد × ${money(p.price)} = ${money(p.sum)}`
+        ),
+        `جمع کالاها: ${money(subtotal)}`,
+        `تخفیف: ${money(off)}`,
+        `هزینه ارسال: ${money(ship)}`,
+        `مبلغ نهایی: ${money(total)}`,
+        note?`توضیحات: ${note}`:'',
+        'با تشکر از خرید شما 🌿'
+      ].filter(Boolean);
+
+      let shareText=lines.join('\n');
+
+      let productRows=products.map(p=>`
+        <div class="invoice-row">
+          <span>${safe(p.name)} (${fmt(p.qty)} × ${money(p.price)})</span>
+          <b>${money(p.sum)}</b>
+        </div>
+      `).join('');
+
+      document.getElementById('invoiceResult').innerHTML=`
+        <div class="invoice-paper" id="paper">
+
+          <div class="invoice-top">
+            <div class="invoice-brandline">
+              <div class="invoice-mark">✓</div>
+              <div>
+                <b>${safe(seller||'فروش‌یار')}</b>
+                <div class="muted">فاکتور فروش</div>
+              </div>
+            </div>
+
+            <div class="muted">
+              شماره و تاریخ<br>${date}
+            </div>
+          </div>
+
+          ${customer?`
+            <div class="invoice-meta invoice-row">
+              <span>نام مشتری</span>
+              <b>${safe(customer)}</b>
+            </div>
+          `:''}
+
+          <div class="muted" style="font-weight:bold;margin:14px 0 5px">
+            شرح اقلام فاکتور
+          </div>
+
+          ${productRows}
+
+          <div class="invoice-row">
+            <span>جمع کالاها</span>
+            <b>${money(subtotal)}</b>
+          </div>
+
+          <div class="invoice-row">
+            <span>تخفیف</span>
+            <b>${money(off)}</b>
+          </div>
+
+          <div class="invoice-row">
+            <span>هزینه ارسال</span>
+            <b>${money(ship)}</b>
+          </div>
+
+          ${note?`
+            <div class="invoice-row">
+              <span>توضیحات</span>
+              <b>${safe(note)}</b>
+            </div>
+          `:''}
+
+          <div class="invoice-row invoice-total">
+            <span>مبلغ قابل پرداخت</span>
+            <strong>${money(total)}</strong>
+          </div>
+
+          <p class="muted" style="text-align:center;margin:18px 0 0;padding-top:12px;border-top:1px dashed #dce9e5">
+            از اعتماد و خرید شما سپاسگزاریم 🌿
+          </p>
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="shareInvoice">اشتراک‌گذاری فاکتور</button>
+          <button class="secondary" id="downloadInvoice">دانلود تصویر فاکتور</button>
+        </div>
+
+        <div class="actions">
+          <button class="secondary" id="copyInvoice">کپی متن فاکتور</button>
+          <button class="secondary" id="printInvoice">چاپ / ذخیره PDF</button>
+        </div>
+      `;
+
+      const invoiceCanvas=()=>{
+
+        const canvas=document.createElement('canvas');
+        const ctx=canvas.getContext('2d');
+
+        const width=1200;
+        const pad=82;
+        const headerH=210;
+        const rowH=76;
+        const footerH=150;
+
+        const height=headerH+(products.length+5)*rowH+footerH;
+
+        canvas.width=width;
+        canvas.height=height;
+
+        ctx.fillStyle='#f1f7f5';
+        ctx.fillRect(0,0,width,height);
+
+        ctx.fillStyle='#ffffff';
+        roundRect(ctx,28,28,width-56,height-56,34);
+        ctx.fill();
+
+        ctx.strokeStyle='#dce9e5';
+        ctx.lineWidth=2;
+        roundRect(ctx,28,28,width-56,height-56,34);
+        ctx.stroke();
+
+        const grad=ctx.createLinearGradient(0,0,width,0);
+        grad.addColorStop(0,'#0f766e');
+        grad.addColorStop(1,'#58aa9d');
+
+        ctx.fillStyle=grad;
+        roundRect(ctx,28,28,width-56,16,8);
+        ctx.fill();
+
+        ctx.direction='rtl';
+        ctx.textAlign='right';
+        ctx.fillStyle='#0f766e';
+        ctx.font='bold 42px Tahoma, Arial';
+        ctx.fillText('فاکتور فروش',width-pad,118);
+
+        ctx.fillStyle='#263b38';
+        ctx.font='bold 30px Tahoma, Arial';
+        ctx.fillText(seller||'فروش‌یار',width-pad,168);
+
+        ctx.fillStyle='#71817f';
+        ctx.font='24px Tahoma, Arial';
+        ctx.textAlign='left';
+        ctx.fillText(date,pad,168);
+
+        let y=headerH;
+
+        ctx.strokeStyle='#dce9e5';
+        ctx.lineWidth=2;
+        ctx.beginPath();
+        ctx.moveTo(pad,y);
+        ctx.lineTo(width-pad,y);
+        ctx.stroke();
+
+        if(customer){
+          y+=58;
+          ctx.textAlign='right';
+          ctx.fillStyle='#71817f';
+          ctx.font='23px Tahoma, Arial';
+          ctx.fillText('مشتری',width-pad,y);
+
+          ctx.fillStyle='#263b38';
+          ctx.font='bold 25px Tahoma, Arial';
+          ctx.fillText(customer,width-pad-150,y);
+          y+=25;
+        }
+
+        y+=38;
+        ctx.textAlign='right';
+        ctx.fillStyle='#71817f';
+        ctx.font='bold 22px Tahoma, Arial';
+        ctx.fillText('شرح اقلام',width-pad,y);
+        y+=24;
+
+        products.forEach((p,i)=>{
+
+          y+=rowH;
+
+          ctx.strokeStyle='#edf2f0';
+          ctx.beginPath();
+          ctx.moveTo(pad,y-rowH+15);
+          ctx.lineTo(width-pad,y-rowH+15);
+          ctx.stroke();
+
+          ctx.textAlign='right';
+          ctx.fillStyle='#263b38';
+          ctx.font='bold 25px Tahoma, Arial';
+          ctx.fillText(p.name,width-pad,y-12);
+
+          ctx.fillStyle='#71817f';
+          ctx.font='21px Tahoma, Arial';
+          ctx.fillText(
+            `${fmt(p.qty)} عدد × ${money(p.price)}`,
+            width-pad,
+            y+20
+          );
+
+          ctx.textAlign='left';
+          ctx.fillStyle='#263b38';
+          ctx.font='bold 24px Tahoma, Arial';
+          ctx.fillText(money(p.sum),pad,y-5);
+        });
+
+        y+=24;
+
+        const summary=[
+          ['جمع کالاها',money(subtotal)],
+          ['تخفیف',money(off)],
+          ['هزینه ارسال',money(ship)]
+        ];
+
+        summary.forEach(([label,value])=>{
+
+          y+=rowH*.68;
+
+          ctx.textAlign='right';
+          ctx.fillStyle='#71817f';
+          ctx.font='23px Tahoma, Arial';
+          ctx.fillText(label,width-pad,y);
+
+          ctx.textAlign='left';
+          ctx.fillStyle='#263b38';
+          ctx.font='bold 24px Tahoma, Arial';
+          ctx.fillText(value,pad,y);
+        });
+
+        y+=82;
+
+        ctx.fillStyle='#eaf6f2';
+        roundRect(ctx,pad,y-rowH*.55,width-pad*2,rowH*1.12,18);
+        ctx.fill();
+
+        ctx.textAlign='right';
+        ctx.fillStyle='#115e59';
+        ctx.font='bold 26px Tahoma, Arial';
+        ctx.fillText('مبلغ قابل پرداخت',width-pad-22,y+8);
+
+        ctx.textAlign='left';
+        ctx.fillStyle='#0f766e';
+        ctx.font='bold 34px Tahoma, Arial';
+        ctx.fillText(money(total),pad+22,y+10);
+
+        if(note){
+          y+=92;
+          ctx.textAlign='right';
+          ctx.fillStyle='#71817f';
+          ctx.font='22px Tahoma, Arial';
+          ctx.fillText('توضیحات: '+note,width-pad,y);
+        }
+
+        ctx.textAlign='center';
+        ctx.direction='rtl';
+        ctx.font='21px Tahoma, Arial';
+        ctx.fillStyle='#82918d';
+        ctx.fillText(
+          'از اعتماد و خرید شما سپاسگزاریم  •  فروش‌یار',
+          width/2,
+          height-65
+        );
+
         return new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
       };
-      function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
-      const getInvoiceFile=async()=>{const blob=await invoiceCanvas();return new File([blob],'فاکتور-فروش.png',{type:'image/png'});};
-      document.getElementById('downloadInvoice').onclick=async()=>{try{const file=await getInvoiceFile(),url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download='فاکتور-فروش.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}catch(e){alert('ساخت تصویر فاکتور ممکن نشد. از چاپ / ذخیره PDF استفاده کن.');}};
-      document.getElementById('shareInvoice').onclick=async()=>{try{
-        const file=await getInvoiceFile();
-        if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){await navigator.share({title:'فاکتور فروش',text:'فاکتور فروش',files:[file]});}
-        else if(navigator.share){await navigator.share({title:'فاکتور فروش',text:shareText});}
-        else {await copyText(shareText);alert('اشتراک‌گذاری تصویر در این محیط پشتیبانی نمی‌شود؛ متن فاکتور کپی شد. برای ارسال تصویر، ابتدا دانلود تصویر فاکتور را بزن.');}
-      }catch(e){if(e.name!=='AbortError')alert('اشتراک‌گذاری انجام نشد. می‌تونی تصویر فاکتور رو دانلود و در بله ارسال کنی.');}};
-      document.getElementById('copyInvoice').onclick=async()=>{try{await copyText(shareText);alert('متن فاکتور کپی شد.');}catch(e){alert('کپی خودکار در این محیط پشتیبانی نشد.');}};
-      document.getElementById('printInvoice').onclick=()=>{let paper=document.getElementById('paper').outerHTML,w=window.open('','_blank');if(!w){alert('مرورگر اجازه باز کردن پنجره چاپ را نداد.');return;}w.document.write(`<html lang="fa" dir="rtl"><meta charset="utf-8"><title>فاکتور فروش</title><style>body{font-family:Tahoma;padding:24px;color:#172b2a}.invoice-paper{border:1px solid #ddd;border-radius:12px;padding:20px}.invoice-top,.invoice-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0}.invoice-top{border-bottom:1px solid #ddd}.invoice-top b,.invoice-total strong{color:#0f766e}.invoice-total{border-top:1px solid #ddd;font-weight:bold;padding-top:15px}.muted{color:#777;font-size:12px}</style>${paper}<script>window.onload=()=>window.print()<\/script></html>`);w.document.close();};
+
+      function roundRect(ctx,x,y,w,h,r){
+        ctx.beginPath();
+        ctx.moveTo(x+r,y);
+        ctx.arcTo(x+w,y,x+w,y+h,r);
+        ctx.arcTo(x+w,y+h,x,y+h,r);
+        ctx.arcTo(x,y+h,x,y,r);
+        ctx.arcTo(x,y,x+w,y,r);
+        ctx.closePath();
+      }
+
+      const getInvoiceFile=async()=>{
+        const blob=await invoiceCanvas();
+
+        if(!blob){
+          throw new Error('ساخت تصویر ممکن نشد');
+        }
+
+        return new File(
+          [blob],
+          'فاکتور-فروش.png',
+          {type:'image/png'}
+        );
+      };
+
+      document.getElementById('downloadInvoice').onclick=async()=>{
+        try{
+          const file=await getInvoiceFile();
+          const url=URL.createObjectURL(file);
+          const a=document.createElement('a');
+
+          a.href=url;
+          a.download='فاکتور-فروش.png';
+          a.click();
+
+          setTimeout(()=>URL.revokeObjectURL(url),1500);
+
+        }catch(e){
+          alert('ساخت تصویر فاکتور ممکن نشد. از چاپ / ذخیره PDF استفاده کن.');
+        }
+      };
+
+      document.getElementById('shareInvoice').onclick=async()=>{
+        try{
+
+          const file=await getInvoiceFile();
+
+          if(
+            navigator.canShare &&
+            navigator.canShare({files:[file]}) &&
+            navigator.share
+          ){
+            await navigator.share({
+              title:'فاکتور فروش',
+              text:'فاکتور فروش',
+              files:[file]
+            });
+          }
+          else if(navigator.share){
+            await navigator.share({
+              title:'فاکتور فروش',
+              text:shareText
+            });
+          }
+          else{
+            await copyText(shareText);
+
+            alert(
+              'اشتراک‌گذاری تصویر در این محیط پشتیبانی نمی‌شود؛ متن فاکتور کپی شد. برای ارسال تصویر، ابتدا دانلود تصویر فاکتور را بزن.'
+            );
+          }
+
+        }catch(e){
+          if(e.name!=='AbortError'){
+            alert('اشتراک‌گذاری انجام نشد. می‌تونی تصویر فاکتور رو دانلود و در بله ارسال کنی.');
+          }
+        }
+      };
+
+      document.getElementById('copyInvoice').onclick=async()=>{
+        try{
+          await copyText(shareText);
+          alert('متن فاکتور کپی شد.');
+        }catch(e){
+          alert('کپی خودکار در این محیط پشتیبانی نشد.');
+        }
+      };
+
+      document.getElementById('printInvoice').onclick=()=>{
+        let paper=document.getElementById('paper').outerHTML;
+        let w=window.open('','_blank');
+
+        if(!w){
+          alert('مرورگر اجازه باز کردن پنجره چاپ را نداد.');
+          return;
+        }
+
+        w.document.write(`
+          <html lang="fa" dir="rtl">
+          <meta charset="utf-8">
+          <title>فاکتور فروش</title>
+
+          <style>
+          @page{size:A4;margin:18mm}
+          *{box-sizing:border-box}
+          body{
+            font-family:Tahoma,Arial,sans-serif;
+            padding:0;
+            color:#172b2a;
+            background:#fff
+          }
+          .invoice-paper{
+            border:1px solid #dce9e5;
+            border-radius:18px;
+            padding:24px;
+            background:#fff;
+            box-shadow:none
+          }
+          .invoice-paper:before{
+            content:'';
+            display:block;
+            height:6px;
+            background:linear-gradient(90deg,#0f766e,#5bb7a7);
+            margin:-24px -24px 20px
+          }
+          .invoice-top,.invoice-row{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:12px;
+            padding:11px 0;
+            border-bottom:1px solid #edf2f0
+          }
+          .invoice-top{border-bottom:2px solid #dce9e5}
+          .invoice-top b,.invoice-total strong{color:#0f766e}
+          .invoice-brandline{
+            display:flex;
+            align-items:center;
+            gap:10px
+          }
+          .invoice-mark{
+            width:38px;
+            height:38px;
+            border-radius:12px;
+            background:#e6f4f0;
+            color:#0f766e;
+            display:grid;
+            place-items:center;
+            font-size:20px
+          }
+          .invoice-meta{
+            background:#f3f8f6;
+            border-radius:11px;
+            padding:10px 12px;
+            margin:12px 0
+          }
+          .invoice-total{
+            background:#eaf6f2;
+            border:1px solid #d7ece5;
+            border-radius:13px;
+            font-weight:bold;
+            padding:16px;
+            margin-top:14px
+          }
+          .invoice-total strong{font-size:22px}
+          .muted{color:#71817f;font-size:12px}
+          @media print{
+            body{
+              -webkit-print-color-adjust:exact;
+              print-color-adjust:exact
+            }
+          }
+          </style>
+
+          ${paper}
+
+          <script>
+          window.onload=()=>window.print()
+          <\/script>
+
+          </html>
+        `);
+
+        w.document.close();
+      };
+
       addHistory('فاکتور فروش',money(total));
     };
   }
-  async function copyText(text){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text);let ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
-  function open(page){tabs.forEach(t=>t.classList.toggle('active',t.dataset.page===page));page==='invoice'?renderInvoice():renderCalc(page);}
-  tabs.forEach(t=>t.addEventListener('click',()=>open(t.dataset.page)));
-  document.getElementById('clearHistory').onclick=()=>{if(confirm('تاریخچه پاک شود؟')){localStorage.removeItem(historyKey);showHistory();}};
-  showHistory();open('profit');
+
+  async function copyText(text){
+
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+
+    let ta=document.createElement('textarea');
+    ta.value=text;
+
+    document.body.appendChild(ta);
+    ta.select();
+
+    document.execCommand('copy');
+    ta.remove();
+  }
+
+  function open(page){
+    tabs.forEach(t=>
+      t.classList.toggle('active',t.dataset.page===page)
+    );
+
+    page==='invoice'
+      ?renderInvoice()
+      :renderCalc(page);
+  }
+
+  tabs.forEach(t=>
+    t.addEventListener('click',()=>open(t.dataset.page))
+  );
+
+  document.getElementById('clearHistory').onclick=()=>{
+    if(confirm('تاریخچه پاک شود؟')){
+      localStorage.removeItem(historyKey);
+      showHistory();
+    }
+  };
+
+  showHistory();
+  open('profit');
+
 })();
 </script>
-</body></html>
+</body>
+</html>
